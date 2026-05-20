@@ -516,23 +516,23 @@ public abstract class ApiClient
 		}
 		else
 		{
-			ErrorResponse? error;
+			ErrorResponse? error = null;
 			if (stringContent is { Length: > 0 })
 			{
-				var result = JsonSerializer.Deserialize<ErrorResponse>(stringContent, _deserializerOptions);
+				try
+				{
+					error = JsonSerializer.Deserialize<ErrorResponse>(stringContent, _deserializerOptions);
+				}
+				catch { }
 
-				if (result?.Error is not { Length: > 0 })
+				if (error?.Error is not { Length: > 0 })
 				{
 					error = new ErrorResponse
 					{
 						Error = Resources.ApiClient_UnknownResponse,
-						Status = result?.Status,
-						TrackingId = result?.TrackingId
+						Status = error?.Status,
+						TrackingId = error?.TrackingId
 					};
-				}
-				else
-				{
-					error = result;
 				}
 			}
 			else

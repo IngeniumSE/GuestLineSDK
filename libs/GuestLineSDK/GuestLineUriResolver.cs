@@ -16,7 +16,8 @@ static class GuestLineUriResolver
 
 		return settings.Environment switch
 		{
-			GuestLineEnvironment.Production => $"https://cmbooking.otaswitch.com/common-cgi/test/booking_{settings.PartnerId}.pl",
+			//GuestLineEnvironment.Production => $"https://cmbooking.otaswitch.com/common-cgi/test/booking_{settings.PartnerId}.pl",
+			GuestLineEnvironment.Production => "https://reservation.otaswitch.com/getapi/reservation/v2",
 			GuestLineEnvironment.Test => $"https://cmbooking.otaswitch.com/common-cgi/test/booking_{settings.PartnerId}.pl",
 			_ => throw new ArgumentOutOfRangeException(nameof(settings.Environment), "Unknown GuestLine environment."),
 		};
@@ -31,7 +32,7 @@ static class GuestLineUriResolver
 
 		return settings.Environment switch
 		{
-			GuestLineEnvironment.Production => $"https://channelconnect.otaswitch.com/common-cgi/{settings.PartnerId}/test/services.pl",
+			GuestLineEnvironment.Production => $"https://channelconnect.otaswitch.com/common-cgi/{settings.PartnerId}/services/services.pl",
 			GuestLineEnvironment.Test => $"https://channelconnect.otaswitch.com/common-cgi/{settings.PartnerId}/test/services.pl",
 			_ => throw new ArgumentOutOfRangeException(nameof(settings.Environment), "Unknown GuestLine environment."),
 		};

@@ -13,24 +13,24 @@ var settings = GetSettings();
 var http = CreateHttpClient();
 var api = new GuestLineApiClient(http, settings);
 
-var prop = await api.Service.GetPropertyAsync("12992");
+var prop = await api.Service.GetPropertyAsync("13101");
 
-var ari = await api.Service.GetAriAsync(new GuestLineAriRequest(
-	PropertyId: "12992",
-	RoomId: "1299210STANDARD",
-	RateId: "1299224125",
-	AriAction: AriAction.Range,
-	Start: new(2026, 02, 15),
-	End: new(2026, 02, 16)
-));
+//var ari = await api.Service.GetAriAsync(new GuestLineAriRequest(
+//	PropertyId: "13101",
+//	RoomId: "1310110STANDARD",
+//	RateId: "1310128478",
+//	AriAction: AriAction.FullYear
+//	//Start: new(2026, 06, 01),
+//	//End: new(2026, 06, 10)
+//));
 
 var res = new ReservationRequest(
 	DateTime.UtcNow,
 	"X12347",
 	0,
 	"Hotel Collect",
-	999.99m,
-	Math.Round(999.99m / 6),
+	800.0m,
+	Math.Round(800.0m / 6),
 	prop.Data!.CurrencyCode!,
 	"Confirm",
 	new ReservationCustomer
@@ -40,35 +40,35 @@ var res = new ReservationRequest(
 	},
 	[
 		new ReservationRoom(
-			new(2026, 02, 15),
-			new(2026, 02, 16),
-			"1299210STANDARD",
+			new(2026, 06, 15),
+			new(2026, 06, 16),
+			"1310110STANDARD",
 			[
-				//new ReservationRate(
-				//	new(2026, 02, 15),
-				//	"1299224125",
-				//	999.99m)
+				new ReservationRate(
+					new(2026, 06, 15),
+					"1310128478",
+					800.0m)
 			],
 			"Matthew",
 			"Abbott",
 			"Test Order",
-			999.99m,
+			800.0m,
 			1,
 			0)
 	],
 	"SpaSeekers");
 
-var reservationResult = await api.Reservation.ProcessReservationAsync(
-	new GuestLineReservationRequest(
-		"12992",
-		[res]));
+//var reservationResult = await api.Reservation.ProcessReservationAsync(
+//	new GuestLineReservationRequest(
+//		"12992",
+//		[res]));
 
-var cancellation = res.AsCancellation(DateTime.UtcNow);
+//var cancellation = res.AsCancellation(DateTime.UtcNow);
 
-var cancellationResult = await api.Reservation.ProcessReservationAsync(
-	new GuestLineReservationRequest(
-		"12992",
-		[cancellation]));
+//var cancellationResult = await api.Reservation.ProcessReservationAsync(
+//	new GuestLineReservationRequest(
+//		"12992",
+//		[cancellation]));
 
 
 //string json = GetARIUpdate();
