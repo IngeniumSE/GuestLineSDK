@@ -5,6 +5,7 @@ namespace GuestLineSDK.Primitives;
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -34,7 +35,11 @@ public class ObpDictionaryJsonConverter : JsonConverter<Dictionary<int, decimal?
 						if (reader.TokenType == JsonTokenType.String)
 						{
 							string? valueString = reader.GetString();
-							if (decimal.TryParse(valueString, out decimal value))
+							if (string.IsNullOrWhiteSpace(valueString))
+							{
+								dictionary[key] = null;
+							}
+							else if (decimal.TryParse(valueString, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal value))
 							{
 								dictionary[key] = value;
 							}

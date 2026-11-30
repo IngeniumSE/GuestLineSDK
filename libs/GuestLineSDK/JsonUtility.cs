@@ -3,6 +3,7 @@
 
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using GuestLineSDK.Primitives;
 
 namespace GuestLineSDK;
 
@@ -33,7 +34,8 @@ static class JsonUtility
 			NumberHandling = JsonNumberHandling.AllowReadingFromString,
 			Converters =
 			{
-				new JsonStringEnumConverter()
+				new JsonStringEnumConverter(),
+				new NullableNumericJsonConverterFactory()
 			}
 		};
 

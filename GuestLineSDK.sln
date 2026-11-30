@@ -56,6 +56,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuestLineSDK", "libs\GuestL
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuestLineSDK.ConsoleSample", "apps\GuestLineSDK.ConsoleSample\GuestLineSDK.ConsoleSample.csproj", "{17B56119-C0FB-77A6-18F9-51EC57E71C5C}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GuestLineSDK.Tests", "tests\GuestLineSDK.Tests\GuestLineSDK.Tests.csproj", "{5800CD54-A543-4CC8-A333-80C282F15B72}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -78,6 +82,10 @@ Global
 		{17B56119-C0FB-77A6-18F9-51EC57E71C5C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{17B56119-C0FB-77A6-18F9-51EC57E71C5C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{17B56119-C0FB-77A6-18F9-51EC57E71C5C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5800CD54-A543-4CC8-A333-80C282F15B72}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5800CD54-A543-4CC8-A333-80C282F15B72}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5800CD54-A543-4CC8-A333-80C282F15B72}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5800CD54-A543-4CC8-A333-80C282F15B72}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -89,6 +97,7 @@ Global
 		{9E95ECB2-C721-4367-B515-25C735D6573B} = {71A838D8-527D-41D1-99B0-611404787F46}
 		{6F68ECE8-21CA-4547-3BDD-11A7803D217D} = {3D0CADC5-4B71-455C-9CD0-BDB0B3A74B3F}
 		{17B56119-C0FB-77A6-18F9-51EC57E71C5C} = {44D9A031-6FAD-45B7-A5BE-680E031CD72E}
+		{5800CD54-A543-4CC8-A333-80C282F15B72} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {26041282-B1C0-4262-AE2F-DA9CF2480C37}
