@@ -22,8 +22,8 @@ jobs:
         submodules: true
         ssh-key: ${{ secrets.ACCESS_KEY }}
     - name: Build
-      # Packs into ./artefacts; the Cake Publish step is skipped without --nuget --token.
-      run: ./build.sh --target Publish
+      # Packs into ./artefacts without invoking the Cake Publish target, which is skipped unless --nuget/--token (or a custom feed) are provided.
+      run: ./build.sh --target Pack
     - name: NuGet login
       uses: NuGet/login@v1
       id: login
