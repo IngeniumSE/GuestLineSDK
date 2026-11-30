@@ -11,6 +11,9 @@ jobs:
     name: Build NuGet package
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
+      id-token: write
     steps:
     - name: Checkout
       uses: actions/checkout@v4.1.1
@@ -19,11 +22,21 @@ jobs:
         submodules: true
         ssh-key: ${{ secrets.ACCESS_KEY }}
     - name: Build
-      run: ./build.sh --target Publish --publish --nuget --token ${{ secrets.PUBLIC_NUGET_APIKEY }}
+      # Packs into ./artefacts; the Cake Publish step is skipped without --nuget --token.
+      run: ./build.sh --target Publish
+    - name: NuGet login
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: ${{ secrets.NUGET_USER }}
+    - name: NuGet push
+      run: dotnet nuget push artefacts/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
   release:
     name: Create GitHub Release
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - name: Create release
         env:
